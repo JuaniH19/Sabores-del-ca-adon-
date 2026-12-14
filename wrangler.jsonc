@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sabores-del-canadon",
+  "compatibility_date": "2026-12-01",
+  // Sitio estático: Cloudflare sirve todo lo que está en ./public
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

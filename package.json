@@ -1,0 +1,13 @@
+{
+  "name": "sabores-del-canadon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Sabores del Cañadón — Cañadón de la Palma, Maldonado, Uruguay",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
