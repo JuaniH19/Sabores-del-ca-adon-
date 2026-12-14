@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabores del Cañadón · Cocina en la Sierra de las Ánimas</title>
+<meta name="description" content="Sabores del Cañadón: la cocina de Vieja Rómula dentro de la Reserva Cañadón de la Palma, Ruta 60 km 28, Maldonado, Uruguay. Pastas caseras, café y vistas únicas de la Sierra de las Ánimas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f5f0e6;
+    --paper:#fbf8f2;
+    --ink:#22281f;
+    --muted:#5f6656;
+    --forest:#24382b;
+    --moss:#6f8a4e;
+    --brick:#a5452f;
+    --door:#1f4d42;
+    --line:rgba(34,40,31,.14);
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit}
+  .wrap{width:min(1180px,90vw);margin-inline:auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--moss)}
+  h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+  h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+  h2 em,h1 em{font-style:italic;color:var(--brick)}
+  p.lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s, box-shadow .3s}
+  nav.solid{background:rgba(245,240,230,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--serif);font-size:1.25rem;text-decoration:none}
+  .logo span{font-style:italic;color:var(--brick)}
+  nav ul{display:flex;gap:2rem;list-style:none;font-size:.88rem}
+  nav ul a{text-decoration:none;opacity:.8}
+  nav ul a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.4rem;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;transition:transform .2s, background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--forest);color:var(--cream)}
+  .btn-dark:hover{background:var(--door)}
+  .btn-line{border:1px solid currentColor}
+  nav .btn{padding:.55rem 1.1rem;font-size:.82rem}
+
+  /* hero */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;padding:110px 5vw 60px}
+  .hero h1{font-size:clamp(3rem,7.5vw,6.4rem);margin:1.2rem 0 1.6rem}
+  .hero .lead{margin-bottom:2.2rem}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+  .hero-img{position:relative;height:min(82vh,760px);display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1.3fr 1fr;gap:12px}
+  .hero-img figure{overflow:hidden;border-radius:4px}
+  .hero-img figure:first-child{grid-row:1 / 3}
+  .hero-img img{transition:transform 1.2s ease}
+  .hero-img figure:hover img{transform:scale(1.04)}
+  .stamp{position:absolute;left:-38px;bottom:42px;width:120px;height:120px;border-radius:50%;background:var(--brick);color:var(--cream);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:.95rem;line-height:1.15;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .stamp b{display:block;font-size:1.9rem;font-weight:400}
+
+  /* intro */
+  .intro{padding:110px 0;border-top:1px solid var(--line)}
+  .intro .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start}
+  .intro p{color:var(--muted);font-size:1.08rem;margin-bottom:1.1rem}
+  .intro p strong{color:var(--ink);font-weight:500}
+
+  /* vistas */
+  .vistas{background:var(--forest);color:var(--cream);padding:120px 0}
+  .vistas .eyebrow{color:#b9c99a}
+  .vistas h2 em{color:#e3a487}
+  .vistas .head{display:flex;justify-content:space-between;align-items:end;gap:3rem;margin-bottom:3.5rem;flex-wrap:wrap}
+  .vistas .head p{color:rgba(245,240,230,.72);max-width:44ch}
+  .gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:12px}
+  .gal figure{position:relative;overflow:hidden;border-radius:4px}
+  .gal figure img{transition:transform 1.4s ease}
+  .gal figure:hover img{transform:scale(1.05)}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;font-size:.82rem;letter-spacing:.04em;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .g1{grid-column:1 / 6;grid-row:span 4}
+  .g2{grid-column:6 / 10;grid-row:span 2}
+  .g3{grid-column:10 / 13;grid-row:span 2}
+  .g4{grid-column:6 / 9;grid-row:span 2}
+  .g5{grid-column:9 / 13;grid-row:span 2}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4rem;border-top:1px solid rgba(245,240,230,.2)}
+  .facts div{padding:1.8rem 1.2rem 0 0}
+  .facts b{display:block;font-family:var(--serif);font-weight:300;font-size:2.6rem;line-height:1}
+  .facts span{font-size:.85rem;color:rgba(245,240,230,.7)}
+
+  /* cocina */
+  .cocina{padding:120px 0}
+  .cocina .head{max-width:640px;margin-bottom:3.5rem}
+  .cocina .head p{margin-top:1.2rem}
+  .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .menu article figure{aspect-ratio:4/5;overflow:hidden;border-radius:4px;margin-bottom:1rem}
+  .menu article img{transition:transform 1.2s ease}
+  .menu article:hover img{transform:scale(1.05)}
+  .menu h3{font-size:1.35rem;margin-bottom:.35rem}
+  .menu p{font-size:.92rem;color:var(--muted)}
+
+  /* historia */
+  .historia{background:var(--paper);padding:120px 0;border-block:1px solid var(--line)}
+  .historia .top{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin-bottom:5rem}
+  .historia .top p{color:var(--muted);margin-bottom:1rem}
+  .historia .top figure{aspect-ratio:1;overflow:hidden;border-radius:4px}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-bottom:5rem}
+  .timeline div{padding:1.6rem 1.5rem 0 0;position:relative}
+  .timeline div::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--brick)}
+  .timeline b{font-family:var(--serif);font-weight:400;font-size:1.9rem;display:block;color:var(--forest)}
+  .timeline span{font-size:.92rem;color:var(--muted)}
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .person{display:grid;grid-template-columns:170px 1fr;gap:1.6rem;align-items:start}
+  .person figure{aspect-ratio:1;border-radius:50%;overflow:hidden}
+  .person h3{font-size:1.6rem}
+  .person .role{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);font-weight:600;margin:.3rem 0 .8rem}
+  .person p{color:var(--muted);font-size:.95rem}
+
+  /* visita */
+  .visita{padding:120px 0}
+  .visita .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+  .info{margin-top:2.4rem;display:grid;gap:0}
+  .info div{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+  .info dt{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);font-weight:600;padding-top:.2rem}
+  .info dd{color:var(--ink)}
+  .info dd small{display:block;color:var(--muted);font-size:.86rem}
+  .map{border-radius:4px;overflow:hidden;min-height:480px;background:#dfe3d4}
+  .map iframe{width:100%;height:100%;min-height:480px;border:0;filter:saturate(.75)}
+  .tips{margin-top:2rem;padding:1.4rem 1.6rem;background:var(--paper);border-left:3px solid var(--brick);font-size:.93rem;color:var(--muted)}
+
+  /* cta */
+  .cta{position:relative;color:var(--cream);text-align:center;padding:150px 5vw;overflow:hidden}
+  .cta>img{position:absolute;inset:0;z-index:-2;filter:blur(1px)}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(24,36,28,.62)}
+  .cta h2{font-size:clamp(2.4rem,6vw,4.8rem);margin:1rem auto 2rem;max-width:16ch}
+  .cta h2 em{color:#f0b597}
+  .cta .eyebrow{color:#c8d8a8}
+  .cta .btn-dark{background:var(--cream);color:var(--forest)}
+
+  footer{padding:50px 0;font-size:.88rem;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+  footer a{text-decoration:none;margin-right:1.4rem}
+  footer a:hover{color:var(--brick)}
+  footer .legal{margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.8rem}
+  footer .credit b{font-weight:600;letter-spacing:.08em;color:var(--ink);transition:color .2s}
+  footer .credit a{margin:0}
+  footer .credit a:hover b{color:var(--brick)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    nav ul{display:none}
+    .hero{grid-template-columns:1fr;padding-top:100px}
+    .hero-img{height:70vh}
+    .stamp{left:auto;right:10px;bottom:-30px;width:100px;height:100px}
+    .intro .wrap,.historia .top,.visita .wrap,.people{grid-template-columns:1fr}
+    .gal{grid-auto-rows:120px}
+    .g1{grid-column:1 / 13;grid-row:span 3}
+    .g2,.g3,.g4,.g5{grid-column:span 6;grid-row:span 2}
+    .facts,.timeline{grid-template-columns:1fr 1fr}
+    .menu{grid-template-columns:1fr 1fr}
+    .person{grid-template-columns:110px 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo">Sabores del <span>Cañadón</span></a>
+    <ul>
+      <li><a href="#vistas">El lugar</a></li>
+      <li><a href="#cocina">La cocina</a></li>
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#visita">Cómo llegar</a></li>
+    </ul>
+    <a class="btn btn-dark" href="https://wa.me/59893977584?text=Hola!%20Quiero%20reservar%20una%20mesa%20en%20Sabores%20del%20Ca%C3%B1ad%C3%B3n" target="_blank" rel="noopener">Reservar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Reserva Cañadón de la Palma · Maldonado, Uruguay</p>
+    <h1>Donde el cañadón se vuelve <em>sabor</em></h1>
+    <p class="lead">Una mesa bajo los árboles en el corazón de la Sierra de las Ánimas. Cocina casera de Vieja Rómula, café junto a la estufa y vistas que no vas a encontrar en ningún otro lugar del país.</p>
+    <div class="hero-actions">
+      <a class="btn btn-dark" href="https://wa.me/59893977584?text=Hola!%20Quiero%20reservar%20una%20mesa%20en%20Sabores%20del%20Ca%C3%B1ad%C3%B3n" target="_blank" rel="noopener">Reservá tu mesa →</a>
+      <a class="btn btn-line" href="#vistas">Ver el lugar</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <figure><img src="img/canadon-aereo.jpg" alt="Vista aérea del Cañadón de la Palma cubierto de monte nativo"></figure>
+    <figure><img src="img/casa.jpg" alt="La casa de Sabores del Cañadón con mesas bajo los árboles"></figure>
+    <figure><img src="img/puerta.jpg" alt="Puerta verde de la casa cubierta de enredadera" style="object-position:center top;transform:scale(1.22);transform-origin:center top"></figure>
+    <div class="stamp"><div><b>km 28</b>Ruta 60</div></div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap reveal">
+    <div>
+      <p class="eyebrow">Sabores del Cañadón</p>
+      <h2>Una cocina en medio de la <em>sierra</em></h2>
+    </div>
+    <div>
+      <p><strong>Sabores del Cañadón nace como una extensión de la cocina de Vieja Rómula</strong>, el espacio cultural que desde 2021 recibe a la gente en Nueva Carrara, Pan de Azúcar. Ahora esa misma propuesta se instala dentro de la Reserva Natural Cañadón de la Palma.</p>
+      <p>Trabajamos con productores y elaboradores artesanales de la zona: pastas caseras, pizzetas al horno, la torta de la abuela, vinos de la sierra y agua mineral que nace en las Ánimas. Llegás después de caminar el cañadón, te sentás, y el paisaje hace el resto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="vistas" id="vistas">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow">El lugar</p>
+        <h2>Vistas que <em>no se repiten</em></h2>
+      </div>
+      <p>La Sierra de las Ánimas es la única sierra de origen volcánico del Uruguay. Entre sus cerros se abre el Cañadón de la Palma: monte nativo, palmeras, cascadas, piedra antigua y un horizonte que llega hasta el mar.</p>
+    </div>
+    <div class="gal reveal">
+      <figure class="g1"><img src="img/cascada.jpg" alt="Cascada del Venado cayendo entre rocas y palmeras"><figcaption>Cascada del Venado · unos 30 m de caída</figcaption></figure>
+      <figure class="g2"><img src="img/sendero.jpg" alt="Grupo de caminantes en el sendero sobre la sierra"><figcaption>Senderos entre cerros</figcaption></figure>
+      <figure class="g3"><img src="img/jardin.jpg" alt="Visitantes jugando en el jardín con la sierra de fondo al atardecer" style="object-position:center 40%"><figcaption>Tardes en el jardín</figcaption></figure>
+      <figure class="g4"><img src="img/roca-corazon.jpg" alt="Afloramiento de roca con un corazón dibujado, visto desde el aire"><figcaption>Piedra milenaria</figcaption></figure>
+      <figure class="g5"><img src="img/mirador.jpg" alt="Caminante sentado en una roca mirando el valle" style="object-position:center 70%"><figcaption>Miradores de la sierra</figcaption></figure>
+    </div>
+    <div class="facts reveal">
+      <div><b>~450 m</b><span>altura del Cerro Aguiar</span></div>
+      <div><b>30 m</b><span>la Cascada del Venado</span></div>
+      <div><b>7–12 km</b><span>de senderos en la reserva</span></div>
+      <div><b>2 h</b><span>desde Montevideo, 15 km de Pan de Azúcar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cocina" id="cocina">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">La cocina</p>
+      <h2>Sabores de <em>nuestra tierra</em></h2>
+      <p class="lead">Platos hechos con tiempo, ingredientes locales y especias frescas del vivero propio.</p>
+    </div>
+    <div class="menu reveal">
+      <article>
+        <figure><img src="img/pastas.jpg" alt="Pasta casera con salsa de tomate"></figure>
+        <h3>Pastas caseras</h3>
+        <p>Amasadas en casa, para comer bajo los árboles. Y dejá lugar para la torta de la abuela.</p>
+      </article>
+      <article>
+        <figure><img src="img/pizzeta.jpg" alt="Pizzeta con cebolla caramelizada y hongos shiitake"></figure>
+        <h3>Pizzeta de la casa</h3>
+        <p>Muzza, cebolla caramelizada y hongos shiitake.</p>
+      </article>
+      <article>
+        <figure><img src="img/estufa.jpg" alt="Estufa a leña encendida"></figure>
+        <h3>Café junto a la estufa</h3>
+        <p>Café que traemos de nuestros viajes, blends de té y toppings para el mate.</p>
+      </article>
+      <article>
+        <figure><img src="img/cava.jpg" alt="Cava de vinos de las Ánimas"></figure>
+        <h3>Cava de las Ánimas</h3>
+        <p>Vinos de la región y agua mineral Nativa, de la propia sierra.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia">
+  <div class="wrap">
+    <div class="top reveal">
+      <div>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>La historia de <em>Vieja Rómula</em></h2>
+        <p style="margin-top:1.4rem">Todo empezó en una casita de Nueva Carrara, el pueblo de las canteras. Ahí vivió Rómula, la abuela de Yessica, hasta 2007. Años después su nieta y su compañero Agustín la recuperaron con sus propias manos y en 2021 abrieron el <strong>Espacio Cultural Vieja Rómula</strong>: cafetería, gastronomía, música en vivo, arte y encuentros.</p>
+        <p>Cinco años de cocina después, esa misma mesa se mudó a la sierra. Sabores del Cañadón es el capítulo nuevo: los mismos platos y el mismo cariño, ahora con vista al cañadón.</p>
+      </div>
+      <figure><img src="img/antes-despues.jpg" alt="La casa de Vieja Rómula antes y después de su recuperación"></figure>
+    </div>
+
+    <div class="timeline reveal">
+      <div><b>2007</b><span>La abuela Rómula vive en la casita de Nueva Carrara.</span></div>
+      <div><b>+10 años</b><span>Yessica trabaja como guía local de ecoturismo en la sierra.</span></div>
+      <div><b>2021</b><span>Abre el Espacio Cultural Vieja Rómula.</span></div>
+      <div><b>2026</b><span>Nace Sabores del Cañadón, en Cañadón de la Palma.</span></div>
+    </div>
+
+    <div class="people reveal">
+      <div class="person">
+        <figure><img src="img/yessica.jpg" alt="Yessica Betsaida sonriendo al aire libre"></figure>
+        <div>
+          <h3>Yessica Betsaida</h3>
+          <p class="role">Creadora y gestora</p>
+          <p>Nacida y criada en Nueva Carrara, licenciada en Turismo y guía local desde hace más de diez años, con foco en ecoturismo y turismo comunitario. Es jefa, moza, cajera y, cuando hace falta, ayudante de cocina.</p>
+        </div>
+      </div>
+      <div class="person">
+        <figure><img src="img/agustin.jpg" alt="Agustín Blanco sentado en el espacio"></figure>
+        <div>
+          <h3>Agustín Blanco</h3>
+          <p class="role">Cocina y vivero</p>
+          <p>Encargado de la gastronomía y creador de los platos principales. Cuida el vivero que viste el espacio y le da especias frescas a la cocina. Cada invierno viajan con mochila y vuelven con recetas y café cosechado por ellos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Planificá tu visita</p>
+      <h2>Cómo <em>llegar</em></h2>
+      <dl class="info">
+        <div><dt>Dónde</dt><dd>Reserva Cañadón de la Palma<small>Ruta 60, km 28 · Sierra de las Ánimas, Maldonado</small></dd></div>
+        <div><dt>Sabores</dt><dd>Sábados, domingos y feriados<small>de 11:00 a 19:30 h</small></dd></div>
+        <div><dt>Reserva</dt><dd>Ingreso de 8:00 a 14:00 h<small>Recorré 4 km de camino hasta la casa, donde te registrás y pagás la entrada</small></dd></div>
+        <div><dt>Reservas</dt><dd><a href="https://wa.me/59893977584" target="_blank" rel="noopener">WhatsApp +598 93 977 584</a><small>Escribinos para reservar mesa o pedir la ubicación exacta</small></dd></div>
+      </dl>
+      <div class="tips">
+        <strong style="color:var(--ink)">Antes de ir:</strong> el único acceso es por Pan de Azúcar, por Ruta 60 (el GPS puede marcar mal). No se permiten mascotas. Llevá calzado de trekking, agua y llegá temprano para disfrutar del recorrido completo.
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Mapa a Cañadón de la Palma" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ca%C3%B1ad%C3%B3n+de+la+Palma,+Ruta+60,+Maldonado,+Uruguay&z=11&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <img src="img/canadon-aereo.jpg" alt="">
+  <p class="eyebrow">Este fin de semana</p>
+  <h2>La sierra te espera con la <em>mesa puesta</em></h2>
+  <a class="btn btn-dark" href="https://wa.me/59893977584?text=Hola!%20Quiero%20reservar%20una%20mesa%20en%20Sabores%20del%20Ca%C3%B1ad%C3%B3n" target="_blank" rel="noopener">Reservar por WhatsApp →</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Sabores del Cañadón · Ruta 60 km 28, Maldonado, Uruguay</div>
+    <div>
+      <a href="https://www.instagram.com/saboresdelcanadon/" target="_blank" rel="noopener">@saboresdelcanadon</a>
+      <a href="https://www.instagram.com/viejaromula/" target="_blank" rel="noopener">@viejaromula</a>
+      <a href="https://www.instagram.com/canadondelapalma/" target="_blank" rel="noopener">@canadondelapalma</a>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <a href="politica-de-privacidad.html">Política de privacidad</a>
+    <span class="credit">Sitio desarrollado por <a href="https://www.zajux.com" target="_blank" rel="noopener"><b>ZAJUX</b></a></span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
